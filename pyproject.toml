@@ -1,0 +1,33 @@
+[project]
+name = "newsum"
+version = "0.1.0"
+description = "Summarize 10 news articles about a topic into one long, cited summary"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.6",
+    "transformers>=4.50,<5",
+    "sentence-transformers>=3.4",
+    "scikit-learn>=1.5",
+    "trafilatura>=2.0",
+    "requests>=2.32",
+    "python-dotenv>=1.0",
+    "streamlit>=1.40",
+    "sentencepiece>=0.2",
+    "sacremoses>=0.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/newsum"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["models: downloads and runs the real models (slow)"]
+addopts = "-m 'not models'"
